@@ -3,11 +3,7 @@ using Acubec.Payments.ISO8583.Parser.Implementation;
 using Acubec.Payments.ISO8583.Parser.Interfaces;
 using Acubec.Payments.ISO8583.Parser.Types;
 using Microsoft.Extensions.DependencyInjection;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 
 namespace Acubec.Payments.ISO8583.Parser;
 
@@ -50,7 +46,7 @@ public sealed class ISO8583MessageParser
     public ReadOnlySpan<byte> ToBytes(IIsoMessage message, DataEncoding encoding)
     {
         var mtiParser = (IHeaderParser)_serviceProvider.GetKeyedService<IHeaderParser>(_schemaConfiguration.HeaderParserName ?? "ASCII")!;
-        var messageBytes =  ((IsoRequest)message).ByteMap.GetDataByte(encoding, mtiParser, message, _schemaConfiguration, _serviceProvider, _logDump);
+        var messageBytes = ((IsoRequest)message).ByteMap.GetDataByte(encoding, mtiParser, message, _schemaConfiguration, _serviceProvider, _logDump);
         _hexDump.Append(ByteHelper.HexDump(messageBytes));
         return messageBytes;
     }
@@ -70,7 +66,7 @@ public sealed class ISO8583MessageParser
         var messageConfiguration = schemaConfiguration.Messages.Where(c => c.Alias == isoMessage.MessageType).FirstOrDefault();
         if (messageConfiguration != null)
         {
-            isoMessage.IsAdviceMessage = messageConfiguration.IsAdviceMessage??false;
+            isoMessage.IsAdviceMessage = messageConfiguration.IsAdviceMessage ?? false;
             isoMessage.IsRepeatMessage = messageConfiguration.IsRepeatMessage ?? false;
             isoMessage.IsResponseMessage = messageConfiguration.IsResponseMessage ?? false;
             isoMessage.IsNetworkMessage = messageConfiguration.IsNetworkMessage ?? false;
@@ -115,7 +111,7 @@ public sealed class ISO8583MessageParser
             };
             if (isoFiled != null)
             {
-                isoFiled.Mask = field.Mask??false;
+                isoFiled.Mask = field.Mask ?? false;
             }
             return isoFiled;
         }
@@ -133,7 +129,7 @@ public sealed class ISO8583MessageParser
         _hexDump.Append(ByteHelper.HexDump(messageBytes));
     }
 
-    
+
 
 
     private int parseByteMap(IsoRequest isoRequest, Span<byte> messageBytes, DataEncoding encoding, IHeaderParser mtiParser)
@@ -185,7 +181,7 @@ public sealed class ISO8583MessageParser
 
         }
 
-        
+
         return offset;
     }
 

@@ -13,7 +13,7 @@ internal sealed class ASCIIParser : IHeaderParser
 
     public string ReadMTI(Span<byte> isoMessage)
     {
-        return Encoding.ASCII.GetString(isoMessage[0..4]);  
+        return Encoding.ASCII.GetString(isoMessage[0..4]);
     }
 
     public Span<byte> WriteMTI(string mti, int totalLength = 0)

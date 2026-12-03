@@ -1,9 +1,5 @@
 ﻿using Acubec.Payments.ISO8583.Parser.Interfaces;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 
 namespace Acubec.Payments.ISO8583.Parser.Implementation;
 
@@ -11,7 +7,7 @@ internal sealed class UnpackedByteMapParser : IByteMapParser
 {
     public UnpackedByteMapParser()
     {
-        
+
     }
 
     public ReadOnlySpan<byte> GetBitMap(ByteMap byteMap)

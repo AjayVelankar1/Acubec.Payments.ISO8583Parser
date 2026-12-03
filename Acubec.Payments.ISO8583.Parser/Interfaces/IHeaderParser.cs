@@ -1,11 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Security.Cryptography.X509Certificates;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace Acubec.Payments.ISO8583.Parser.Interfaces;
+﻿namespace Acubec.Payments.ISO8583.Parser.Interfaces;
 
 public interface IHeaderParser
 {
@@ -15,5 +8,5 @@ public interface IHeaderParser
 
     public int HeaderLength { get; }
 
-    public Dictionary<string,string> OtherProperties { get; }
+    public Dictionary<string, string> OtherProperties { get; }
 }

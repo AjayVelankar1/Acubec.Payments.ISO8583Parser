@@ -30,7 +30,7 @@ public class IsoAlphaNumericFixedField : IsoBaseFixedField
         }
     }
 
-    
+
 }
 
 public class IsoNumericFixedField : IsoAlphaNumericFixedField

@@ -1,9 +1,5 @@
 ﻿using Acubec.Payments.ISO8583.Parser.Interfaces;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 
 namespace Acubec.Payments.ISO8583.Parser.Implementation;
 
@@ -81,7 +77,7 @@ internal class BinaryEncoder : IEncoder
     public ReadOnlySpan<byte> Decode(ReadOnlySpan<char> value)
     {
         if (value.IsEmpty || value.Length % 2 != 0)
-            value =( "0" +  value.ToString()) .AsSpan(); // Default to empty byte array if input is invalid
+            value = ("0" + value.ToString()).AsSpan(); // Default to empty byte array if input is invalid
 
         byte[] bytes = new byte[value.Length / 2];
         for (int i = 0; i < bytes.Length; i++)
@@ -165,9 +161,9 @@ internal class BinaryPlusEncoder : IEncoder
 
         byte[] bytes = new byte[value.Length / 2];
 
-        for (int i = 0; i < value.Length/2; i++)
+        for (int i = 0; i < value.Length / 2; i++)
         {
-            bytes[i] = Convert.ToByte(value.Slice(i,2).ToString(), 10);
+            bytes[i] = Convert.ToByte(value.Slice(i, 2).ToString(), 10);
             i++;
         }
         return bytes;

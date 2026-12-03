@@ -1,12 +1,6 @@
 ﻿using Acubec.Payments.ISO8583.Parser.Interfaces;
 using Acubec.Payments.ISO8583.Parser.Types;
-using Microsoft.Extensions.DependencyInjection;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Reflection;
 using System.Text;
-using System.Threading.Tasks;
 
 namespace Acubec.Payments.ISO8583.Parser.Implementation;
 
@@ -108,7 +102,7 @@ public sealed class ByteMaps
         }
         else
         {
-            
+
             _byteMaps[0].BitMap[(position - 1) / 8] |= (byte)(0x80 >> ((position - 1) % 8));
         }
 
@@ -118,7 +112,7 @@ public sealed class ByteMaps
     {
         ReadOnlySpan<byte> str = Span<byte>.Empty;
         _byteMaps[0].IsSet = true;
-        
+
 
         foreach (var field in _dictionary)
         {
@@ -136,9 +130,9 @@ public sealed class ByteMaps
                 logDump.Append($"{Environment.NewLine}DE-[{field.Key}]:[{field.Value.Name}]=> [{field.Value.LogDump()}]");
             }
         }
-        
+
         var biteMapBytes = GetHeaderBytes(format).ToArray();
-        
+
         var header = mtiParser.WriteMTI(Encoding.ASCII.GetString(_headerMAP), biteMapBytes.Length + str.Length).ToArray();
         // Fix: Actually return the combined bytes, not Span<byte>.Empty
         return ByteHelper.Combine(header, biteMapBytes, str.ToArray()).ToArray();

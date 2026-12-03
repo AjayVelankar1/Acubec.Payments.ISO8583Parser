@@ -1,11 +1,6 @@
 ﻿using Acubec.Payments.ISO8583.Parser.Types;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace Acubec.Payments.ISO8583.Parser.Implementation;
+namespace Acubec.Payments.ISO8583.Parser.Interfaces;
 
 public interface IIsoField
 {

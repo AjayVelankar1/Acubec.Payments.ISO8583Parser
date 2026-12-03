@@ -1,11 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Runtime.CompilerServices;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace Acubec.Payments.ISO8583.Parser.Types;
+﻿namespace Acubec.Payments.ISO8583.Parser.Types;
 
 public enum IsoFieldType
 {
@@ -36,10 +29,10 @@ internal static class EnumExtensions
 {
     public static bool IsPackedEncoding(this DataEncoding encoding)
     {
-        if( encoding == DataEncoding.Binary ||
+        if (encoding == DataEncoding.Binary ||
             encoding == DataEncoding.BinaryPlus ||
-            encoding == DataEncoding.HEX  )
-        
+            encoding == DataEncoding.HEX)
+
             return true;
 
         return false;

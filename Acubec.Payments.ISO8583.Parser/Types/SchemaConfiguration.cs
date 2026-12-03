@@ -1,5 +1,4 @@
-﻿using MemoryPack;
-using System.Text.Json.Serialization;
+﻿using System.Text.Json.Serialization;
 
 namespace Acubec.Payments.ISO8583.Parser.Types;
 
@@ -18,8 +17,6 @@ public class SchemaConfiguration
     public int ByteMapLength { get; set; }
     public string SchemaName { get; set; }
 }
-
-[MemoryPackable]
 public sealed partial record Field
 {
     public int Index { get; set; }
@@ -46,7 +43,6 @@ public sealed partial record Field
     public int? HeaderLength { get; set; }
 }
 
-[MemoryPackable]
 public sealed partial class Message
 {
     public string Name { get; set; }

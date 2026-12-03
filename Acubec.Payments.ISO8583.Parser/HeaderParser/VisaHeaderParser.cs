@@ -1,13 +1,9 @@
 ﻿using Acubec.Payments.ISO8583.Parser.Implementation;
 using Acubec.Payments.ISO8583.Parser.Interfaces;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 
 namespace Acubec.Payments.ISO8583.Parser.HeaderParser;
 
-internal sealed class VisaHeaderParser: IHeaderParser
+internal sealed class VisaHeaderParser : IHeaderParser
 {
     int _headerLength;
     int _messageLength;
@@ -35,7 +31,7 @@ internal sealed class VisaHeaderParser: IHeaderParser
 
     public string ReadMTI(Span<byte> isoMessage)
     {
-        
+
         if (isoMessage == null || isoMessage.Length < 4)
             throw new ArgumentException("Invalid ISO Message");
 
@@ -81,11 +77,11 @@ internal sealed class VisaHeaderParser: IHeaderParser
 
         // 0-1: Message Length (2 bytes, big-endian)
         headerBytes[0] = byte.Parse("16"); // High byte
-        
+
         // 2: Header Length (1 byte, always 16 for Visa)
-        if (_headerLength == 0) _headerLength  = 16;
-        headerBytes[1] = Convert.ToByte(_headerLength.ToString(),16);
-        
+        if (_headerLength == 0) _headerLength = 16;
+        headerBytes[1] = Convert.ToByte(_headerLength.ToString(), 16);
+
 
         // 3: Header Flag and Format (1 byte)
         headerBytes[2] = Convert.ToByte(_headerFlagAndFormat ?? "01", 16);
